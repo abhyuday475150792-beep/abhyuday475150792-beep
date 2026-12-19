@@ -7,13 +7,16 @@ from PIL import Image
 from bike import bike
 from coupe import coupe
 from harbour import background, coast_road, sky_motion
-from pixels import GOLD, INK, TAU, WHITE, Pen, title
+from pixels import GOLD, TAU, Pen, title
 
-PANEL = "#141325"
-AQUA = "#54f4d2"
-CORAL = "#ff7858"
-TEXT = "#fff5e3"
-LINE = "#514a68"
+PANEL = "#0b0d1a"
+LINE = "#383c59"
+PETROL = "#0d2934"
+RIM = "#29606e"
+AQUA = "#4ed6c7"
+CORAL = "#ef6677"
+TEXT = "#e5e8fa"
+MUTED = "#b9c1db"
 
 # Five-bit rows for the small lettering on the instrument panel.
 FONT = {
@@ -73,33 +76,33 @@ def race_window(t):
 def dashboard(p, t, small):
     x0, y0, w, h = (331,7,196,116) if small else (534,16,310,186)
     frame = p.at(x0,y0)
-    p.box(AQUA, 322 if small else 518,0, p.image.width-1,p.image.height-1)
-    frame.box(None, 0,0, w+3,h+59, edge="#22686c")
-    frame.box(INK, 0,28, w+3,h+31)
+    p.box(PETROL, 322 if small else 518,0, p.image.width-1,p.image.height-1)
+    frame.box(None, 0,0, w+3,h+59, edge=RIM)
+    frame.box(PANEL, 0,28, w+3,h+31)
     window = race_window(t)
     if small:
         window = window.resize((w,h), Image.Resampling.NEAREST)
     p.image.paste(window, (x0+2,y0+30))
-    label(frame, "NIGHT RUN", 10 if small else 14,8, PANEL, gap=2)
+    label(frame, "NIGHT RUN", 10 if small else 14,8, AQUA, gap=2)
     for x in range(12):
         for y in range(3):
             if (x+y) % 2 == 0:
                 i, j = w-69+x*5, 7+y*5
-                frame.box(PANEL, i,j, i+4,j+4)
+                frame.box(AQUA, i,j, i+4,j+4)
     # A six-second lap. Each second corresponds to one large tick.
     timer = frame.at(0, h+46)
     start, step = (36,4) if small else (51,8)
-    label(timer, "00", 7 if small else 14,-7, PANEL, gap=2)
-    label(timer, "06 S", w-45 if small else w-53,-7, PANEL, gap=2)
-    timer.line("#209d95", start,0, start+24*step,0)
+    label(timer, "00", 7 if small else 14,-7, MUTED, gap=2)
+    label(timer, "06 S", w-45 if small else w-53,-7, MUTED, gap=2)
+    timer.line(RIM, start,0, start+24*step,0)
     for n in range(25):
         tick = 4 if n%4 == 0 else 1
         x = start+n*step
-        timer.line("#22777b", x,-tick, x,tick)
+        timer.line("#649499", x,-tick, x,tick)
     head = start + round(24*step*(t%1))
-    timer.box(PANEL, start,-1, head,1)
-    timer.poly(INK, head,-7, head+7,0, head,7, head-7,0)
-    timer.box(WHITE, head-2,-2, head+2,2)
+    timer.box(AQUA, start,-1, head,1)
+    timer.poly(AQUA, head,-7, head+7,0, head,7, head-7,0)
+    timer.box(PANEL, head-2,-2, head+2,2)
 
 
 def wordmark(p, t, small):
@@ -107,7 +110,7 @@ def wordmark(p, t, small):
     label(p, "AI SPECIALIST", margin,y, TEXT, gap=gap)
     label(p, "VIBE CODER", 176 if small else 319,y, AQUA, gap=gap)
     beat = round(.5+.5*sin(TAU*t*4), 6)
-    p.oval("#483042", led,y+7,(6 if small else 9)+round(3*beat))
+    p.oval("#382038", led,y+7,(6 if small else 9)+round(3*beat))
     p.oval(CORAL, led,y+7,(3 if small else 4)+round(beat))
     top, bottom = (41,137) if small else (63,202)
     p.line(LINE, margin,top, led+8,top)
@@ -126,9 +129,9 @@ def wordmark(p, t, small):
     phase = (3*t)%1
     offset = round(32*max(0, (phase-.875)*8))
     scale = 2 if small else 3
-    label(Pen(row), captions[index], 0,4-offset, TEXT, scale, gap=scale)
+    label(Pen(row), captions[index], 0,4-offset, MUTED, scale, gap=scale)
     if offset:
-        label(Pen(row), captions[(index+1)%3], 0,36-offset, TEXT, scale, gap=scale)
+        label(Pen(row), captions[(index+1)%3], 0,36-offset, MUTED, scale, gap=scale)
     p.image.paste(row, (34,151) if small else (61,223))
     if small:
         p.line(CORAL, 15,156, 20,161, 15,166, w=3)
@@ -141,7 +144,7 @@ def wordmark(p, t, small):
         c = AQUA if i < 4 else (GOLD if i < 6 else CORAL)
         for j in range(5):
             y = 168-j*4 if small else 244-j*5
-            p.box(c if j <= h else "#302947", x,y, x+2*scale-1,y+scale)
+            p.box(c if j <= h else "#21243b", x,y, x+2*scale-1,y+scale)
 
 
 def banner(t, small=False):

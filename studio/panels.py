@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 from PIL import Image
 
 import sprites
-from banner import AQUA, LINE, PANEL, TEXT
+from banner import AQUA, LINE, MUTED, PANEL, PETROL, RIM, TEXT
 from pixels import Pen
 
 SKILLS = [
@@ -115,8 +115,8 @@ def write_svg(path, width, height, name, description, body, moving):
 
 def plate(w, h, accent=False):
     """Notch the corners by two pixels on each side."""
-    fill = AQUA if accent else PANEL
-    stroke = AQUA if accent else LINE
+    fill = PETROL if accent else PANEL
+    stroke = RIM if accent else LINE
     return f'''<path d="M5 1H{w-5}v2h2v2h2V{h-5}h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2Z"
    stroke="{stroke}" stroke-width="1.5" fill="{fill}"/>'''
 
@@ -132,8 +132,8 @@ def toolkit(path, moving, compact=False):
         else:
             x, y = i*116, 0
             w, h = 168 if accent else 106, 146
-        ink = PANEL if accent else TEXT
-        number = "#264e50" if accent else "#aba6c8"
+        ink = AQUA if accent else TEXT
+        number = "#82bcc1" if accent else "#919ab8"
         size = 82 if accent else 70
         font = 18 if compact else 16
         tiles.append(f'''<g transform="translate({x} {y})">
@@ -150,7 +150,7 @@ def card(path, name, line1, line2, draw, side, duration, moving):
     content = f'''{plate(720,122)}
 {sprite(draw,14,14,94,side,duration,moving)}
 <text x="129" y="43" font-weight="bold" font-size="34" letter-spacing="-.7" fill="{TEXT}">{escape(name)}</text>
-<g font-size="27" letter-spacing="-.25" fill="#e3dff4">
+<g font-size="27" letter-spacing="-.25" fill="{MUTED}">
   <text x="129" y="75">{escape(line1)}</text>
   <text x="129" y="103">{escape(line2)}</text>
 </g>

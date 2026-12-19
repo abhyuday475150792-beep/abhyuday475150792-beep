@@ -6,17 +6,17 @@ from math import cos, pi, sin
 from PIL import Image, ImageDraw, ImageFilter
 
 TAU = 2 * pi
-INK = "#100f2b"
-DEEP = "#201941"
-BLUE = "#34356b"
-SKY = "#649bde"
-ICE = "#a8f8f2"
-WHITE = "#fff7db"
-GOLD = "#ffce58"
-ORANGE = "#ff8240"
-RED = "#fa4149"
-PINK = "#ff75a7"
-MINT = "#30ecd7"
+INK = "#0a0b20"
+DEEP = "#171638"
+BLUE = "#292c5f"
+SKY = "#5283cc"
+ICE = "#99e4ed"
+WHITE = "#f3f1eb"
+GOLD = "#f6b850"
+ORANGE = "#f67548"
+RED = "#ef3956"
+PINK = "#ea669e"
+MINT = "#28d4c3"
 
 
 def mix(first, last, fraction):
@@ -144,16 +144,16 @@ def title(pen, text, x, y, height, accent_at, shine=None, *, outline_ink=True):
     masks, outline = lettering(text, height, accent_at)
     pos = x + pen.x, y + pen.y
     if outline_ink:
-        for offset, colour in [(5, INK), (4, INK), (3, "#b52561"), (2, "#ed3869"), (1, INK), (0, INK)]:
+        for offset, colour in [(5, INK), (4, INK), (3, "#85235c"), (2, "#c2386c"), (1, INK), (0, INK)]:
             pen.image.paste(colour, (pos[0]-offset//3, pos[1]+offset), outline)
     else:
         for mask in masks:
-            pen.image.paste("#e53664", (pos[0]-2, pos[1]+6), mask)
+            pen.image.paste("#ab295f", (pos[0]-2, pos[1]+6), mask)
             pen.image.paste(INK, (pos[0]-1, pos[1]+3), mask)
     inks = [
-        ("#ffffff", WHITE, "#ffd1a0", "#ff9e79"),
-        ("#cefff3", "#5cffe5", "#21d4dc", "#2298d1"),
-        ("#fff69f", "#ffbd34", "#ff7337", RED),
+        ("#f5f5ff", "#dce2f7", "#9eaddb", "#7885bc"),
+        ("#a9f8e4", "#42d8c5", "#18a4b3", "#1c709a"),
+        ("#ffc997", "#f47474", "#d6406e", "#a72953"),
     ]
     for mask, palette in zip(masks, inks):
         layer = Image.new("RGB", mask.size, palette[0])

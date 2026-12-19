@@ -4,7 +4,7 @@ from math import cos, sin
 
 from PIL import Image
 
-from banner import AQUA, CORAL, PANEL, TEXT
+from banner import AQUA, CORAL, PANEL
 from bike import helmet
 from pixels import (BLUE, DEEP, GOLD, ICE, INK, MINT, ORANGE, PINK, RED,
                     TAU, WHITE, Pen, mix, ramp)
@@ -19,8 +19,8 @@ def python(p, t):
         head = Image.new("RGBA", (32,32))
         q = Pen(head)
         primary, shade, edge = (
-            ("#58b6ff", "#3463c4", "#a9ebff") if not side
-            else ("#ffd45f", "#ed8940", "#fff1a1")
+            ("#428edb", "#2a489a", "#94d6ff") if not side
+            else ("#ebb852", "#ca663e", "#ffe89d")
         )
         q.poly(primary, 9,9, 9,5, 12,2, 20,2, 23,5, 23,12, 20,15,
                12,15, 8,19, 8,23, 5,23, 2,20, 2,13, 5,10, 16,10, 16,9)
@@ -38,12 +38,12 @@ def python(p, t):
 
 def java(p, t):
     p.oval("#35446f", 15,28,14,2)
-    p.line("#6bbcff", 3,26, 7,28, 22,28, 28,26, w=2)
+    p.line("#508fdd", 3,26, 7,28, 22,28, 28,26, w=2)
     p.line(ICE, 7,27, 22,27)
-    p.oval("#ff8048", 24,18,5,5)
+    p.oval("#e26449", 24,18,5,5)
     p.oval(PANEL, 24,18,3,3)
-    p.poly("#ff693b", 5,13, 24,13, 23,21, 19,25, 10,25, 6,21)
-    p.poly("#bf394c", 5,14, 10,14, 10,21, 14,25, 10,25, 6,21)
+    p.poly("#dc5243", 5,13, 24,13, 23,21, 19,25, 10,25, 6,21)
+    p.poly("#982a46", 5,14, 10,14, 10,21, 14,25, 10,25, 6,21)
     p.line("#ffb24e", 21,15, 20,20, 18,22, w=2)
     p.oval(WHITE, 14,13,9,2)
     p.oval("#5e293d", 14,13,7,1)
@@ -57,9 +57,9 @@ def java(p, t):
 
 def c_language(p, t):
     # A C prompt and its cursor on a pocket terminal.
-    p.box("#546aa9", 1,5, 30,26)
-    p.box("#6eb2ff", 2,4, 29,25)
-    p.box("#233674", 3,9, 28,23)
+    p.box("#36467e", 1,5, 30,26)
+    p.box("#538ddc", 2,4, 29,25)
+    p.box("#192655", 3,9, 28,23)
     for i in range(3):
         p.box([CORAL, GOLD, AQUA][i], 4+3*i,6, 5+3*i,7)
     p.line(ICE, 22,6, 27,6)
@@ -72,9 +72,9 @@ def c_language(p, t):
 
 
 def cpp(p, t):
-    p.poly("#9966fa", 2,9, 16,1, 29,8, 29,23, 16,31, 2,23)
-    p.poly("#5835a4", 2,23, 16,15, 29,22, 16,31)
-    p.poly("#7f4fda", 29,8, 16,15, 29,23)
+    p.poly("#8056de", 2,9, 16,1, 29,8, 29,23, 16,31, 2,23)
+    p.poly("#432980", 2,23, 16,15, 29,22, 16,31)
+    p.poly("#6339b1", 29,8, 16,15, 29,23)
     p.line("#d5bfff", 3,9, 16,2, 26,7)
     p.line(WHITE, 18,10, 15,8, 11,8, 7,12, 7,19, 11,23, 15,23, 18,21, w=3)
     for i in range(2):
@@ -97,7 +97,7 @@ def html(p, t):
 def sql(p, t):
     for i in [2,1,0]:
         y = 6+i*8
-        front = mix("#23558b", "#189caa", i/2)
+        front = mix("#1b416e", "#137d92", i/2)
         p.oval(front, 16,y+7,12,3, edge=INK)
         p.box(front, 4,y, 28,y+6)
         p.line("#70e5dd", 5,y+2, 5,y+6)
@@ -113,13 +113,13 @@ def sql(p, t):
 
 def robot(p, t):
     p = p.at(16,17+round(sin(TAU*t)))
-    p.line(INK, 0,-8, 0,-13, w=2)
+    p.line("#528aa1", 0,-8, 0,-13, w=2)
     p.oval(INK, 0,-13,2)
     p.oval(GOLD if t < .5 else CORAL, 0,-13,1)
     p.box(INK, -15,-3, 14,5)
     p.box(CORAL, -14,-2, 13,3)
     p.poly(INK, -13,-5, -9,-9, 8,-9, 12,-5, 12,6, 8,10, -9,10, -13,6)
-    p.poly("#abe6ff", -11,-4, -8,-7, 7,-7, 10,-4, 10,5, 7,8, -8,8, -11,5)
+    p.poly("#88c1db", -11,-4, -8,-7, 7,-7, 10,-4, 10,5, 7,8, -8,8, -11,5)
     p.line(WHITE, -9,-5, -7,-7, 6,-7)
     p.box(INK, -9,-4, 8,5)
     p.line("#34415e", -7,-3, 6,-3)
@@ -131,17 +131,17 @@ def robot(p, t):
             p.dot(WHITE, x-1,-1)
     p.line(PINK, -2,3, 1,3)
     p.line("#354a70", -3,9, 2,9)
-    p.line("#2faea5", -8,13, 7,13)
+    p.line("#1a5965", -8,13, 7,13)
 
 
 def home(p, t):
-    p.box("#80f4dc", 0,0, 47,47)
-    p.box("#54dfc8", 0,31, 47,47)
-    p.line("#3fc6bc", 2,40, 45,40, w=3)
-    p.oval("#24748c", 24,41,19,1)
+    p.box("#184054", 0,0, 47,47)
+    p.box("#175865", 0,31, 47,47)
+    p.line("#227481", 2,40, 45,40, w=3)
+    p.oval("#0c263f", 24,41,19,1)
     p.poly(INK, 4,24, 20,10, 37,25, 34,25, 34,40, 7,40, 7,25)
-    p.poly("#ffeac8", 9,24, 20,15, 32,24, 32,38, 9,38)
-    p.poly("#feb280", 24,22, 32,26, 32,38, 24,38)
+    p.poly("#b5b6db", 9,24, 20,15, 32,24, 32,38, 9,38)
+    p.poly("#7979a9", 24,22, 32,26, 32,38, 24,38)
     p.poly(INK, 2,24, 18,9, 23,9, 39,24, 35,27, 20,15, 6,28)
     p.line("#6350a5", 4,24, 20,11, 36,24, w=3)
     p.line("#b18bfd", 5,22, 19,10)
@@ -167,9 +167,9 @@ def home(p, t):
 
 
 def savings(p, t):
-    p.box("#ffbe64", 0,0,47,47)
-    p.box("#ff995c", 0,34,47,47)
-    p.oval("#c15550", 23,41,19,2)
+    p.box("#502340", 0,0,47,47)
+    p.box("#78304b", 0,34,47,47)
+    p.oval("#331630", 23,41,19,2)
     # A coin turns edge-on, then drops through the slot.
     y = 8+round(max(0,(t-.58)*36))
     r = max(1,round(abs(cos(TAU*t))*6))
@@ -187,8 +187,8 @@ def savings(p, t):
         q.box("#e76a88", x+2,35, x+4,39)
     q.line(DEEP, 38,28, 43,25, 43,22, 41,22, 41,25, 45,25, w=2)
     q.oval(INK, 23,28,17,12)
-    q.oval("#e16589", 23,28,15,10)
-    q.oval("#ff99a0", 22,26,14,8)
+    q.oval("#b24269", 23,28,15,10)
+    q.oval("#e97a91", 22,26,14,8)
     q.poly(INK, 9,23, 10,13, 19,18, 16,22)
     q.poly("#f56684", 11,22, 12,16, 17,19)
     q.box(INK, 3,26, 11,34)
@@ -205,17 +205,17 @@ def savings(p, t):
 
 
 def sunset(p, t):
-    sky = [(0,"#393289"), (20,"#d451a5"), (35,"#ff9652")]
+    sky = [(0,"#101740"), (20,"#623181"), (35,"#d44c6e")]
     for y in range(45):
         p.line(ramp(sky, y//3*3), 0,y,71,y)
-    p.oval("#ffbb64", 47,24,18)
-    p.oval("#fff2a2", 47,23,16)
+    p.oval("#df536f", 47,24,18)
+    p.oval("#ffab75", 47,23,16)
     for x,y in [(15,9),(24,16),(6,22),(66,6)]:
         p.star(WHITE if sin(TAU*t+x)>.3 else "#d08acd", x,y)
-    p.line("#ffae6b", 25,26, 62,26)
-    p.line("#ffae6b", 41,28, 68,28)
-    p.poly("#684594", 0,37, 23,20, 45,35, 66,25, 71,29, 71,45, 0,45)
-    p.poly("#ffc68b", 9,30, 22,20, 25,20, 36,29, 23,24, 19,27, 20,24)
+    p.line("#df526c", 25,26, 62,26)
+    p.line("#df526c", 41,28, 68,28)
+    p.poly("#3e2d71", 0,37, 23,20, 45,35, 66,25, 71,29, 71,45, 0,45)
+    p.poly("#ee8a91", 9,30, 22,20, 25,20, 36,29, 23,24, 19,27, 20,24)
     for i in range(13):
         x, y = 6*i, 29+(i*17)%10
         p.box(BLUE, x,y, x+4,45)
@@ -234,17 +234,17 @@ def sunset(p, t):
 
 def after_hours(p, t):
     for y in range(68):
-        c = ramp([(0,"#181756"), (34,"#7554bc"), (61,"#fb7893")], y//4*4)
+        c = ramp([(0,"#0d1036"), (34,"#46358c"), (61,"#a44780")], y//4*4)
         p.line(c, 0,y,83,y)
-    p.oval("#989bea", 60,19,12)
+    p.oval("#5966b7", 60,19,12)
     p.oval(WHITE, 60,19,10)
-    p.line("#9986dc", 54,22,74,22)
+    p.line("#7669bd", 54,22,74,22)
     for i in range(14):
         x, y = 6*i, 37+(i*19)%15
         p.box(DEEP, x,y, x+5,66)
         for j in range(4):
             p.line(GOLD if j%3 else PINK, x+1,y+3+j*4, x+2,y+3+j*4)
-    p.box("#713454", 0,64,83,83)
+    p.box("#512440", 0,64,83,83)
     p.line(CORAL, 0,66,83,66)
     p.line("#ca6765", 0,80,83,80)
     for i in range(18):

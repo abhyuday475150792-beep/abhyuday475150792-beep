@@ -11,14 +11,14 @@ from pixels import (BLUE, DEEP, GOLD, ICE, INK, MINT, ORANGE, PINK, RED,
                     TAU, WHITE, Pen, mix, ramp, title)
 
 WIDTH, HEIGHT = 512, 144
-WOOD = "#703251"
+WOOD = "#512440"
 BRICK = "#a54b5e"
 WARM = "#e17b62"
 PEACH = "#ffc080"
 VIOLET = "#673d83"
 LILAC = "#9585c8"
-NIGHT = "#14123b"
-LCD = "#142b43"
+NIGHT = "#0b0d29"
+LCD = "#0d2035"
 SEA = "#208896"
 
 
@@ -26,10 +26,10 @@ SEA = "#208896"
 def window():
     view = Image.new("RGB", (WIDTH, HEIGHT), INK)
     p = Pen(view)
-    sky = [(0,"#0f1241"), (27,"#26317a"), (55,"#5143ad"), (78,"#ae53aa"), (99,"#ff8290")]
+    sky = [(0,"#070b26"), (27,"#141e55"), (55,"#342c83"), (78,"#733a92"), (99,"#d05782")]
     for y in range(110):
         p.line(ramp(sky, 3*(y//3)), 0,y, WIDTH,y)
-    for r, c in [(26,"#323987"), (21,"#3b4799"), (17,"#4657a9"), (14,"#696dc4")]:
+    for r, c in [(26,"#202a67"), (21,"#2d367b"), (17,"#364992"), (14,"#5966b7")]:
         p.oval(c, 246,26,r)
     p.oval("#a3dff1", 246,26,12)
     p.oval(WHITE, 246,25,11)
@@ -199,9 +199,9 @@ def desk(p):
     rng = Random(132)
     for _ in range(68):
         x, y = rng.randint(0,500), rng.randint(116,137)
-        p.line(rng.choice(["#56233e","#803b55","#633055"]), x,y, x+rng.randint(10,50),y)
-    p.poly("#a04757", 269,115, 417,115, 479,136, 195,136)
-    p.poly("#b4535c", 289,116, 409,116, 434,131, 235,131)
+        p.line(rng.choice(["#401d37","#692c47","#462041"]), x,y, x+rng.randint(10,50),y)
+    p.poly("#78334f", 269,115, 417,115, 479,136, 195,136)
+    p.poly("#96435b", 289,116, 409,116, 434,131, 235,131)
     p.line(WARM, 217,136, 391,136)
     for x in [0, 274]:
         p.box("#241536", x,0, x+6,108)
