@@ -139,12 +139,17 @@ def lettering(text, height, accent_at):
     return masks, all_letters.filter(ImageFilter.MaxFilter(5))
 
 
-def title(pen, text, x, y, height, accent_at, shine=None):
+def title(pen, text, x, y, height, accent_at, shine=None, *, outline_ink=True):
     """Three inks, an offset extrusion and a narrow travelling reflection."""
     masks, outline = lettering(text, height, accent_at)
     pos = x + pen.x, y + pen.y
-    for offset, colour in [(5, INK), (4, INK), (3, "#b52561"), (2, "#ed3869"), (1, INK), (0, INK)]:
-        pen.image.paste(colour, (pos[0]-offset//3, pos[1]+offset), outline)
+    if outline_ink:
+        for offset, colour in [(5, INK), (4, INK), (3, "#b52561"), (2, "#ed3869"), (1, INK), (0, INK)]:
+            pen.image.paste(colour, (pos[0]-offset//3, pos[1]+offset), outline)
+    else:
+        for mask in masks:
+            pen.image.paste("#e53664", (pos[0]-2, pos[1]+6), mask)
+            pen.image.paste(INK, (pos[0]-1, pos[1]+3), mask)
     inks = [
         ("#ffffff", WHITE, "#ffd1a0", "#ff9e79"),
         ("#cefff3", "#5cffe5", "#21d4dc", "#2298d1"),
