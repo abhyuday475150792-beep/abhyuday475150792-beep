@@ -23,12 +23,10 @@ SKILLS = [
 WORK = [
     ("family-nexus", "Family Nexus AI", "Plan the week and ask about chores",
      "in our Code Lanterns hackathon app.", sprites.home, 48, 2.8),
-    ("budget-manager", "Budget Manager", "Check off groceries and see the running",
-     "total inside Family Nexus AI.", sprites.savings, 48, 2.4),
-    ("night-run", "Night Run", "A coupe, a sportbike and 96 frames",
-     "of sunset, drawn in Python.", sprites.sunset, 72, 1.6),
-    ("after-hours", "After Hours", "A late train passes the window.",
-     "The cat sleeps through all 108 frames.", sprites.after_hours, 84, 3.2),
+    ("retail-compact", "Retail Compact", "Track stock, suppliers, sales, returns",
+     "and profit in a persistent C app.", sprites.retail, 48, 2.8),
+    ("quantum-lab", "Quantum Lab", "Sweep three filters and measure Planck’s",
+     "constant in a virtual photoelectric lab.", sprites.quantum, 48, 3.2),
 ]
 
 
@@ -171,4 +169,4 @@ def panels(directory):
             card(out/f"{slug}.svg", *details, moving)
         write_svg(out/"helmet.svg", 48,48, "Under the helmet", "Source of this profile’s animations.",
                   sprite(sprites.signature,0,0,48,48,2.8,moving), moving)
-    print("Animated and still SVGs: two toolkit layouts, four illustrated links and a helmet")
+    print("Animated and still SVGs: two toolkit layouts, three illustrated links and a helmet")

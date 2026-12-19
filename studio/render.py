@@ -5,9 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageSequence
 
 from banner import banner
-from harbour import night_run
 from panels import panels
-from room import family_nexus
 
 ART = Path(__file__).resolve().parents[1] / "art"
 
@@ -48,8 +46,6 @@ def render(name, draw, count, seconds, scale=2):
 
 
 if __name__ == "__main__":
-    render("night-run", night_run, 96, 6)
-    render("family-nexus", family_nexus, 108, 9)
     render("profile/banner", banner, 96, 6, scale=1)
     render("profile/banner-compact", lambda t: banner(t, small=True), 96, 6, scale=1)
     panels(ART / "profile")

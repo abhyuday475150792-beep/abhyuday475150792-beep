@@ -6,10 +6,8 @@ from random import Random
 
 from PIL import Image
 
-from bike import bike
-from coupe import coupe
 from pixels import (BLUE, DEEP, GOLD, INK, ORANGE, PINK, RED, TAU, WHITE,
-                    Pen, mix, ramp, title)
+                    Pen, mix, ramp)
 
 WIDTH, HEIGHT = 512, 208
 SUN = 393, 69
@@ -292,15 +290,3 @@ def coast_road(p, t):
             p.line(light, x,y, x+length,y)
     p.line("#494990", 0,206, WIDTH,206)
     p.line("#393665", 0,207, WIDTH,207)
-
-
-def night_run(t):
-    image = background().copy()
-    p = Pen(image)
-    sky_motion(p, t)
-    coast_road(p, t)
-    shine = round((t-.52)*1500) if .51 <= t < .75 else None
-    title(p, "DABI-VOID", 18,12,33,5, shine)
-    coupe(p, t)
-    bike(p, t)
-    return image

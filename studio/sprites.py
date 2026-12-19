@@ -6,11 +6,9 @@ from PIL import Image
 
 from banner import AQUA, CORAL, PANEL
 from bike import helmet
-from pixels import (BLUE, DEEP, GOLD, ICE, INK, MINT, ORANGE, PINK, RED,
-                    TAU, WHITE, Pen, mix, ramp)
-from room import cat, diecast
+from pixels import (DEEP, GOLD, ICE, INK, MINT, ORANGE, PINK, RED, TAU,
+                    WHITE, Pen, mix)
 
-LILAC = "#b195ff"
 WARM_ROOF = "#b66a55"
 
 
@@ -166,99 +164,161 @@ def home(p, t):
         p.star(WHITE, 7,9,2)
 
 
-def savings(p, t):
-    p.box("#502340", 0,0,47,47)
-    p.box("#78304b", 0,34,47,47)
-    p.oval("#331630", 23,41,19,2)
-    # A coin turns edge-on, then drops through the slot.
-    y = 8+round(max(0,(t-.58)*36))
-    r = max(1,round(abs(cos(TAU*t))*6))
-    p.oval(INK, 24,y,r+1,7)
-    p.oval(GOLD, 24,y,r,6)
-    if r>2:
-        p.oval(ORANGE, 24,y,r-2,4)
-        p.line(WHITE, 24,y-2, 24,y+2, w=2)
-    p.line(WHITE, 24-r,y-2, 24-r,y+1)
-    if y < 10:
-        p.star(WHITE, 11,10,2)
-    q = p.at(0,int(t>.85))
-    for x in [12,29]:
-        q.box(INK, x,34, x+6,41)
-        q.box("#e76a88", x+2,35, x+4,39)
-    q.line(DEEP, 38,28, 43,25, 43,22, 41,22, 41,25, 45,25, w=2)
-    q.oval(INK, 23,28,17,12)
-    q.oval("#b24269", 23,28,15,10)
-    q.oval("#e97a91", 22,26,14,8)
-    q.poly(INK, 9,23, 10,13, 19,18, 16,22)
-    q.poly("#f56684", 11,22, 12,16, 17,19)
-    q.box(INK, 3,26, 11,34)
-    q.box("#ff8ba0", 5,28, 10,32)
-    q.line(INK, 7,29, 7,31)
-    q.box(INK, 13,24, 15,26)
-    q.dot(WHITE, 13,24)
-    q.line(RED, 15,30, 17,30, w=2)
-    q.line(INK, 19,20, 29,20, w=2)
-    q.line(WHITE, 22,22, 28,22)
-    q.line("#ffd3b1", 30,24, 33,26, w=2)
-    if .37 < t < .8:
-        q.star(WHITE, 38,9,2)
+def retail(p, t):
+    # Back wall, shelves and the shop counter.
+    p.box("#122138", 0, 0, 47, 47)
+    p.box("#172b44", 0, 0, 47, 10)
+    p.box("#0f1c30", 0, 11, 47, 12)
+    for x, colour in [(3, "#3e6a86"), (8, "#b66a63"), (13, "#4b8a87"),
+                      (18, "#a782b8")]:
+        p.box(colour, x, 4, x+3, 9)
+        p.line("#e8eef9" if x % 2 else "#a9d6e5", x, 5, x+3, 5)
+    p.box("#1b3049", 0, 38, 47, 47)
+    p.line("#3c627c", 0, 38, 47, 38)
+    p.line("#0a1220", 0, 46, 47, 46)
+
+    # A paper shopping bag on the counter.
+    p.box("#0b1322", 3, 23, 21, 41)
+    p.box("#d7a05f", 4, 24, 19, 40)
+    p.box("#a86c43", 15, 24, 19, 40)
+    p.line("#f6d29b", 5, 25, 14, 25)
+    p.line("#7e4f38", 9, 22, 9, 27, w=2)
+    p.line("#7e4f38", 14, 22, 14, 27, w=2)
+    p.line("#f1bd7a", 10, 21, 13, 21, w=2)
+    p.line("#7e4f38", 10, 24, 13, 24)
+    # Barcode label scanned at the till.
+    p.box("#f6f2df", 6, 29, 14, 37)
+    for x in [7, 9, 10, 12, 13]:
+        p.line("#172033", x, 31, x, 35)
+
+    # Point-of-sale terminal.
+    p.box("#0a1220", 22, 17, 45, 42)
+    p.box("#263d58", 24, 19, 43, 40)
+    p.line("#4d728f", 25, 20, 42, 20)
+    p.line("#16263c", 25, 39, 42, 39)
+    p.poly("#0a1220", 26, 12, 42, 12, 44, 21, 24, 21)
+    p.poly("#0d2238", 27, 14, 41, 14, 42, 19, 26, 19)
+    # A tiny sales bar chart jumps after each scan.
+    bars = [2, 3, 2, 4]
+    if .25 < t < .5:
+        bars = [2, 3, 4, 4]
+    elif .5 <= t < .75:
+        bars = [3, 3, 3, 4]
+    for i, (x, height) in enumerate(zip([28, 31, 34, 37], bars)):
+        p.line("#4ed6c7" if i % 2 else ICE, x, 18-height, x, 18, w=2)
+    for y in [24, 28]:
+        for x in [27, 31, 35, 39]:
+            p.box("#4ed6c7" if (x, y) == (39, 28) else "#152a41",
+                  x, y, x+2, y+2)
+
+    # Receipt paper feeding from the printer slot.
+    p.box("#0a1220", 32, 7, 39, 13)
+    p.box("#f6f2df", 33, 3, 38, 12)
+    for k in range(4):
+        y = 4 + (k*3 + round(t*12)) % 8
+        if y < 12:
+            p.line("#71809b" if k % 2 else "#b24c5e", 34, y, 37, y)
+
+    # Cash drawer opens after a completed sale.
+    slide = 3 if .5 <= t < .82 else 0
+    p.box("#0a1220", 23, 33, 44+slide, 39)
+    p.box("#31506c", 25, 34, 43+slide, 38)
+    p.line(WHITE if slide else "#7c98b0", 27, 36, 39+slide, 36, w=2)
+    if slide:
+        p.oval(GOLD, 35, 36, 2, 2)
+        p.dot("#fff3c9", 34, 35)
+
+    # The scanner beam sweeps across the barcode.
+    sweep = (t*2) % 1
+    x = 5 + round(10*sweep)
+    p.line("#f5f9ff", x, 28, x, 37)
+    p.line("#4ed6c7", x+1 if sweep < .5 else x-1, 29,
+           x+1 if sweep < .5 else x-1, 36)
+    if int(t*16) % 3 == 0:
+        p.star("#f5f9ff", 15, 27, 1)
+    if .82 <= t < .98:
+        y = 28 + round((t-.82)/.16*8)
+        p.oval(GOLD, 22, y, 2, 2)
+        p.dot("#fff3c9", 21, y-1)
 
 
-def sunset(p, t):
-    sky = [(0,"#101740"), (20,"#623181"), (35,"#d44c6e")]
-    for y in range(45):
-        p.line(ramp(sky, y//3*3), 0,y,71,y)
-    p.oval("#df536f", 47,24,18)
-    p.oval("#ffab75", 47,23,16)
-    for x,y in [(15,9),(24,16),(6,22),(66,6)]:
-        p.star(WHITE if sin(TAU*t+x)>.3 else "#d08acd", x,y)
-    p.line("#df526c", 25,26, 62,26)
-    p.line("#df526c", 41,28, 68,28)
-    p.poly("#3e2d71", 0,37, 23,20, 45,35, 66,25, 71,29, 71,45, 0,45)
-    p.poly("#ee8a91", 9,30, 22,20, 25,20, 36,29, 23,24, 19,27, 20,24)
-    for i in range(13):
-        x, y = 6*i, 29+(i*17)%10
-        p.box(BLUE, x,y, x+4,45)
-        p.line(ORANGE, x+1,y+2, x+3,y+2)
-        p.dot(ICE, x+2,y+4)
-    p.box(INK, 0,43,71,71)
-    p.line(PINK, 0,44,71,44)
-    p.line("#7b4998", 0,50,71,50)
-    for x in range(-round(t*144)%24-24,72,24):
-        p.line(CORAL, x,65,x+13,65, w=2)
-        p.line(LILAC, x+6,69,x+11,69)
-    diecast(p.at(4+round(2*sin(TAU*t)),59))
-    p.line(WHITE, 62,46,71,46)
-    p.line(RED, 0,49,9,49)
+def quantum(p, t):
+    # The filter wheel steps through blue, yellow and orange bands.
+    filters = [("#79aaff", "#315d9b"), ("#ffd866", "#a8873e"),
+               ("#ff9a5c", "#ad5a45")]
+    step = min(2, int(t*3))
+    light, shade = filters[step]
 
+    # Dark lab and the optical bench.
+    p.box("#11152f", 0, 0, 47, 47)
+    p.box("#181d3f", 0, 0, 47, 8)
+    for x, y in [(6, 4), (19, 6), (35, 4), (43, 7)]:
+        p.dot("#444f8f", x, y)
+    p.box("#1b2146", 0, 39, 47, 47)
+    p.line("#4d5890", 0, 39, 47, 39)
+    p.line("#090c20", 0, 47, 47, 47)
+    p.line("#2b3665", 2, 38, 45, 38)
 
-def after_hours(p, t):
-    for y in range(68):
-        c = ramp([(0,"#0d1036"), (34,"#46358c"), (61,"#a44780")], y//4*4)
-        p.line(c, 0,y,83,y)
-    p.oval("#5966b7", 60,19,12)
-    p.oval(WHITE, 60,19,10)
-    p.line("#7669bd", 54,22,74,22)
-    for i in range(14):
-        x, y = 6*i, 37+(i*19)%15
-        p.box(DEEP, x,y, x+5,66)
-        for j in range(4):
-            p.line(GOLD if j%3 else PINK, x+1,y+3+j*4, x+2,y+3+j*4)
-    p.box("#512440", 0,64,83,83)
-    p.line(CORAL, 0,66,83,66)
-    p.line("#ca6765", 0,80,83,80)
-    for i in range(18):
-        x, y = i*31%83, i*13%29 + 3
-        if (x-60)**2+(y-19)**2>192:
-            if sin(TAU*t+x)>.4:
-                p.star(ICE, x,y)
-            else:
-                p.dot(LILAC, x,y)
-    cat(p.at(42,72), t)
-    for i in range(2):
-        z = (t+i/2)%1
-        x, y = 17+round(11*z), 30-round(z*21)
-        p.line(WHITE, x,y, x+4,y, x,y+4, x+4,y+4, w=1)
+    # Photons cross the bench from the lamp to the photocell.
+    p.line("#2a3568", 11, 23, 25, 23)
+    for k in range(3):
+        q = (t*3 + k/3) % 1
+        x = 11 + round(13*q)
+        if x <= 24:
+            p.line("#f4f7ff" if x < 15 else light, x, 23, x+1, 23)
+            if x < 15 and int(t*16) % 2:
+                p.dot("#f4f7ff", x, 22)
+
+    # Mercury lamp on its stand.
+    p.box("#0a0f24", 5, 16, 11, 29)
+    p.box("#2d3b68", 6, 17, 10, 28)
+    p.line("#7d8ec9", 7, 18, 9, 18)
+    p.box("#0a0f24", 7, 29, 9, 39)
+    p.line("#5a6aa3", 8, 30, 8, 38)
+    p.box("#0a0f24", 4, 31, 12, 34)
+    p.oval("#3a315e", 10, 23, 6, 6)
+    p.oval("#b78e55", 10, 23, 4, 5)
+    p.oval(GOLD if int(t*16) % 2 else "#ffe29a", 10, 23, 3, 4)
+    p.dot(WHITE, 10, 22)
+    p.dot("#fff4c9", 11, 23)
+
+    # Colour filter on a post.
+    p.line("#7180b1", 16, 31, 16, 39, w=2)
+    p.box("#0a0f24", 14, 13, 18, 32)
+    p.box(light, 15, 14, 17, 31)
+    p.line("#eef4ff", 16, 15, 16, 19)
+    p.line(shade, 17, 20, 17, 30)
+
+    # Evacuated photocell with cathode and anode plates.
+    p.oval("#0a0f24", 33, 23, 12, 10)
+    p.oval("#6b86b9", 33, 23, 11, 9)
+    p.oval("#121a3a", 33, 23, 9, 7)
+    p.arc("#a7c0df", 33, 23, 10, 190, 300)
+    p.line("#121a3a", 27, 16, 27, 30, w=3)
+    p.line("#d7b17d", 27, 17, 27, 29)
+    p.line("#121a3a", 39, 16, 39, 30, w=3)
+    p.line("#a9bde0", 39, 17, 39, 29)
+
+    # Photoelectrons cross the gap; the highest-voltage band turns one back.
+    for k in range(3):
+        q = (t*2 + k/3) % 1
+        x = 28 + (round(5*sin(q*TAU)) if step == 2 and k == 1
+                  else round(10*q))
+        y = 20 + (k-1)*3
+        p.box("#0a0f24", x-1, y-1, x+2, y+2)
+        p.box("#d6eea7" if k != 1 else "#f3a079", x, y, x+1, y+1)
+
+    # Moving-coil microammeter on the bench.
+    p.box("#0a0f24", 29, 34, 46, 43)
+    p.box("#26335e", 30, 35, 45, 42)
+    p.line("#5f74ae", 31, 36, 44, 36)
+    p.oval("#0f1734", 37, 39, 5, 3)
+    p.line("#8fa4d8", 32, 41, 33, 40)
+    p.line("#8fa4d8", 41, 41, 40, 40)
+    angle = .55*sin(TAU*t*2)
+    p.line("#d6eea7", 37, 40, 37+round(4*sin(angle)),
+           40-round(2*cos(angle)))
+    p.dot(WHITE, 37, 40)
 
 
 def signature(p, t):

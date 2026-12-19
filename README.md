@@ -28,28 +28,19 @@
 </p>
 
 <p>
-  <a href="https://github.com/HarshitSingh1008/Code-Lanterns/blob/a3bf7d7a9b7f5f01b8df313ef62d2060642dc5fc/src/components/BudgetScreen.jsx">
+  <a href="https://github.com/abhyuday475150792-beep/retail-compact">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/budget-manager.svg">
-      <img src="./art/profile/budget-manager.svg" alt="Budget Manager — Check off groceries and see the running total inside Family Nexus AI.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/retail-compact.svg">
+      <img src="./art/profile/retail-compact.svg" alt="Retail Compact — Track stock, suppliers, purchases, sales, returns and profit in a persistent C app.">
     </picture>
   </a>
 </p>
 
 <p>
-  <a href="https://github.com/abhyuday475150792-beep/abhyuday475150792-beep/tree/main/studio#night-run">
+  <a href="https://quantum-lab-pi.vercel.app">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/night-run.svg">
-      <img src="./art/profile/night-run.svg" alt="Night Run — A coupe, a sportbike and 96 frames of sunset, drawn in Python.">
-    </picture>
-  </a>
-</p>
-
-<p>
-  <a href="https://github.com/abhyuday475150792-beep/abhyuday475150792-beep/tree/main/studio#after-hours">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/after-hours.svg">
-      <img src="./art/profile/after-hours.svg" alt="After Hours — A late train passes the window. The cat sleeps through all 108 frames.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/quantum-lab.svg">
+      <img src="./art/profile/quantum-lab.svg" alt="Quantum Lab — Sweep three optical filters, measure stopping potentials and estimate Planck’s constant in an interactive photoelectric-effect simulation.">
     </picture>
   </a>
 </p>
