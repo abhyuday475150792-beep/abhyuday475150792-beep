@@ -6,17 +6,37 @@ from math import cos, pi, sin
 from PIL import Image, ImageDraw, ImageFilter
 
 TAU = 2 * pi
-INK = "#0a0b20"
-DEEP = "#171638"
-BLUE = "#292c5f"
-SKY = "#5283cc"
-ICE = "#99e4ed"
-WHITE = "#f3f1eb"
-GOLD = "#f6b850"
-ORANGE = "#f67548"
-RED = "#ef3956"
-PINK = "#ea669e"
-MINT = "#28d4c3"
+# Gojo-inspired palette: uniform navy, white hair, Six Eyes cyan,
+# Limitless blue, Hollow Purple and Reversal Red.
+INK = "#070912"
+DEEP = "#101433"
+BLUE = "#222a63"
+SKY = "#4f8de8"
+ICE = "#b9f4ff"
+WHITE = "#f4f7ff"
+GOLD = "#cbb4ff"
+ORANGE = "#8b6bff"
+RED = "#ff456e"
+PINK = "#d07cff"
+MINT = "#5ff2e6"
+AQUA = "#5fe7ff"
+
+INFINITY = (
+    ".###.....###.",
+    "#...#...#...#",
+    "#....###....#",
+    "#...#...#...#",
+    ".###.....###.",
+)
+
+
+def infinity(p, x, y, colour, unit=1):
+    """Draw a small pixel infinity sigil."""
+    for row, line in enumerate(INFINITY):
+        for col, mark in enumerate(line):
+            if mark == "#":
+                p.box(colour, x + col*unit, y + row*unit,
+                      x + (col + 1)*unit - 1, y + (row + 1)*unit - 1)
 
 
 def mix(first, last, fraction):
@@ -144,16 +164,16 @@ def title(pen, text, x, y, height, accent_at, shine=None, *, outline_ink=True):
     masks, outline = lettering(text, height, accent_at)
     pos = x + pen.x, y + pen.y
     if outline_ink:
-        for offset, colour in [(5, INK), (4, INK), (3, "#85235c"), (2, "#c2386c"), (1, INK), (0, INK)]:
+        for offset, colour in [(5, INK), (4, INK), (3, "#4a2aa6"), (2, "#6b3fd4"), (1, INK), (0, INK)]:
             pen.image.paste(colour, (pos[0]-offset//3, pos[1]+offset), outline)
     else:
         for mask in masks:
-            pen.image.paste("#ab295f", (pos[0]-2, pos[1]+6), mask)
+            pen.image.paste("#5a35c2", (pos[0]-2, pos[1]+6), mask)
             pen.image.paste(INK, (pos[0]-1, pos[1]+3), mask)
     inks = [
-        ("#f5f5ff", "#dce2f7", "#9eaddb", "#7885bc"),
-        ("#a9f8e4", "#42d8c5", "#18a4b3", "#1c709a"),
-        ("#ffc997", "#f47474", "#d6406e", "#a72953"),
+        ("#ffffff", "#e9efff", "#b9c9f4", "#8597d8"),
+        ("#d9fbff", "#5fe7ff", "#2f8dff", "#3446c8"),
+        ("#ffd3de", "#ff5c7a", "#df2f5f", "#9c1f55"),
     ]
     for mask, palette in zip(masks, inks):
         layer = Image.new("RGB", mask.size, palette[0])

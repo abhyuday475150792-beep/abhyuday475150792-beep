@@ -14,9 +14,10 @@ SUN = 393, 69
 
 
 def evening(p):
-    stops = [(0, "#080d29"), (23, "#1c2159"), (42, "#432e80"), (59, "#823885"),
-             (77, "#c64777"), (92, "#eb6566"), (110, "#f59969")]
-    disk = [(19, "#ffd69c"), (46, "#ffab75"), (76, "#f46a62"), (106, "#be3c66")]
+    # A Six Eyes moon over a Hollow Purple blue hour.
+    stops = [(0, "#050817"), (23, "#0e1748"), (42, "#1c2478"), (59, "#34309f"),
+             (77, "#573bb8"), (92, "#7f4fce"), (110, "#b77ee8")]
+    disk = [(19, "#ffffff"), (46, "#e9f8ff"), (76, "#b6e9ff"), (106, "#8d9cff")]
     sx, sy = SUN
     for y in range(121):
         colour = ramp(stops, y // 3 * 3)
@@ -26,7 +27,7 @@ def evening(p):
             if abs(y-sy) <= radius:
                 half = round(sqrt(radius*radius-(y-sy)**2))
                 light = ramp(disk, y // 4 * 4)
-                p.line(mix(colour, light if radius <= 52 else "#df536f", strength),
+                p.line(mix(colour, light if radius <= 52 else "#7f6bff", strength),
                        sx-half,y, sx+half,y)
 
 
@@ -64,9 +65,9 @@ def cloud(p, x, y, forms, colours, seed):
 
 
 def clouds(p):
-    far = ("#ffa67c", "#e96378", "#bf426f")
-    middle = ("#fa947b", "#c65785", "#753775")
-    near = ("#c67bb3", "#663f91", "#352669")
+    far = ("#e2d4ff", "#9d7dff", "#6a4fd4")
+    middle = ("#c6b8ff", "#7d6bf0", "#4b3cb4")
+    near = ("#8b9cf4", "#555ccc", "#2a2c7c")
     cloud(p, -24, 75, [(16,27,36), (46,20,20), (63,20,12), (84,22,7),
                        (103,15,3)], near, 15)
     cloud(p, 49, 85, [(12,13,2),(38,21,4),(62,15,9),(83,26,5),
@@ -86,36 +87,37 @@ def clouds(p):
         x = rng.randint(0, WIDTH)
         if (x-393)**2 + (y-69)**2 < 49**2:
             continue
-        c = "#744694" if y < 49 else ("#d7669b" if y < 66 else "#f58c78")
+        c = "#6f63e8" if y < 49 else ("#a67bff" if y < 66 else "#d9a6ff")
         p.line(c, x,y, x+rng.randint(3,28),y)
     for x,y,w in [(347,58,22), (341,60,52), (382,63,18), (397,69,53), (356,73,60),
                   (364,74,38), (413,76,19), (371,80,65), (334,82,49)]:
-        p.line("#df526c", x,y, x+w,y)
+        p.line("#8f6bff", x,y, x+w,y)
 
 
 def mountain(p):
-    p.poly("#66387b", 0,94, 67,82, 102,93, 130,87, 140,86, 159,81, 170,76,
+    # Indigo ridge with snow-white caps that echo Gojo's hair.
+    p.poly("#3f3a9c", 0,94, 67,82, 102,93, 130,87, 140,86, 159,81, 170,76,
            181,72, 198,63, 206,63, 210,65, 214,65, 232,76, 257,85, 274,88,
            286,92, 341,78, 389,95, 429,86, 470,91, 512,79, 512,120, 0,120)
-    p.poly("#ba527e", 199,64, 211,66, 233,77, 257,85, 277,89, 302,99, 248,94,
+    p.poly("#7d6ef0", 199,64, 211,66, 233,77, 257,85, 277,89, 302,99, 248,94,
            220,83, 232,90, 205,76, 202,74)
-    p.poly("#3e2d71", 68,99, 127,89, 149,84, 175,76, 198,64, 193,71, 186,79,
+    p.poly("#24256a", 68,99, 127,89, 149,84, 175,76, 198,64, 193,71, 186,79,
            195,73, 193,80, 203,73, 209,87, 228,87, 244,101, 222,110, 74,110)
-    p.poly("#ee8a91", 161,81, 182,72, 198,63, 205,63, 208,65, 214,65,
+    p.poly("#c9c2ff", 161,81, 182,72, 198,63, 205,63, 208,65, 214,65,
            233,77, 243,81, 227,78, 231,79, 215,73, 223,80, 210,73, 211,78,
            204,72, 203,75, 201,70, 196,75, 196,71, 180,80, 186,74, 174,78)
-    p.poly("#ffc698", 187,70, 198,63, 205,63, 208,65, 214,65, 226,73, 211,68,
+    p.poly("#f2f8ff", 187,70, 198,63, 205,63, 208,65, 214,65, 226,73, 211,68,
            216,72, 205,67, 201,68, 202,65, 195,69, 197,66)
-    p.poly("#7a579b", 163,81, 184,71, 195,67, 188,73, 198,69, 194,74, 182,79,
+    p.poly("#8b7ce0", 163,81, 184,71, 195,67, 188,73, 198,69, 194,74, 182,79,
            188,74, 179,78, 182,76)
-    p.line("#66387b", 194,73, 175,83, 165,85)
-    p.line("#66387b", 193,77, 181,84)
-    p.line("#66387b", 169,83, 131,91)
-    p.line("#ed837a", 216,75, 232,83)
-    p.line("#ed837a", 243,82, 260,87)
+    p.line("#3f3a9c", 194,73, 175,83, 165,85)
+    p.line("#3f3a9c", 193,77, 181,84)
+    p.line("#3f3a9c", 169,83, 131,91)
+    p.line("#a99aff", 216,75, 232,83)
+    p.line("#a99aff", 243,82, 260,87)
     rng = Random(29)
     for layer, base in enumerate([95, 103]):
-        colour = ["#372666", "#2d2456"][layer]
+        colour = ["#25225f", "#1b1c4a"][layer]
         pts = []
         for x in range(0, WIDTH+10, 5):
             y = round(base + sin(x/25)*4 + sin(x/10)*2 + rng.randint(-2,2))
@@ -152,19 +154,19 @@ def tower(p):
     p.line(RED, 0,3, 0,26)
     for y in [4, 9, 14, 20]:
         p.line(WHITE, 0,y, 0,y+2)
-    p.poly("#772655", -1,21, 2,21, 5,45, 14,72, 8,72, 0,45, -8,72, -14,72, -5,45)
+    p.poly("#2c2a7c", -1,21, 2,21, 5,45, 14,72, 8,72, 0,45, -8,72, -14,72, -5,45)
     for i in [-1, 1]:
-        p.line(RED, i,23, 3*i,40, 7*i,55, 14*i,70, w=2)
-        p.line("#ffb859", i,24, 4*i,40, 8*i,54, 15*i,70)
-        p.line(GOLD, i*4,45, -i*6,51, i*9,57, -i*10,63)
-        p.line(ORANGE, i*2,29, -i*3,34, i*4,39)
+        p.line("#4f8cff", i,23, 3*i,40, 7*i,55, 14*i,70, w=2)
+        p.line("#c9f4ff", i,24, 4*i,40, 8*i,54, 15*i,70)
+        p.line("#a78bff", i*4,45, -i*6,51, i*9,57, -i*10,63)
+        p.line("#7a6bff", i*2,29, -i*3,34, i*4,39)
         p.line(WHITE, i*3,35, i*4,40, w=2)
-    p.line("#ad396a", -7,52, 7,52, w=2)
+    p.line("#7d76ff", -7,52, 7,52, w=2)
     for w, y in [(3,22),(7,40),(10,56)]:
         p.box(DEEP, -w,y, w,y+3)
-        p.line(ORANGE, -w,y, w,y)
+        p.line("#8b6bff", -w,y, w,y)
         p.line(WHITE, 1-w,y+1, w-1,y+1)
-        p.dot(GOLD, w,y+2)
+        p.dot("#cbb4ff", w,y+2)
 
 
 @cache
@@ -175,40 +177,40 @@ def background():
     clouds(p)
     mountain(p)
     skyline(p, WIDTH, 115, 1, 132,
-            [("#352661", "#4c326f", "#a24e87"), ("#3e2a6f","#4a2e70","#a4497d")],
-            ["#fc9095","#a777c6","#8e67b6","#f8a668"])
+            [("#2a2a78", "#3d3a9c", "#7f6be0"), ("#33308a", "#3f3a9e", "#8a70e8")],
+            ["#8fe4ff","#b7a0ff","#7b8cff","#e5d4ff"])
     tower(p.at(288, 41))
     skyline(p, WIDTH, 119, 1, 291,
-            [("#12163e", "#232052", "#4c397f"), ("#191743","#362359","#773774"),
-             ("#141134","#241d4b","#973c78")],
-            ["#7670cb","#964b9e","#fd7874","#fa9c60","#63baec"])
+            [("#0f1440", "#1c2060", "#4a4bb0"), ("#141848", "#2a2878", "#6c4fc0"),
+             ("#11143c", "#1f1e5c", "#7b4fd0")],
+            ["#7f9cff","#b48cff","#66d9ff","#ff5c7a","#5fe7ff"])
     for x,y,w in [(0,60,16),(18,75,18),(25,71,9),(41,66,15),(58,80,10),
                   (77,77,12),(122,85,14),(130,79,10),(225,88,12),(254,82,14),
                   (307,85,11),(441,81,8),(465,72,19),(491,56,15),(504,69,12)]:
         b = p.at(x,y)
         h = 118-y
-        b.box("#151635", 0,0, w,h)
-        b.box("#302050", w-4,0, w,h)
-        b.line("#f55780", w,0, w,h)
-        b.line(PINK, 1,0, w,0)
-        b.line("#241946", 3,0, 3,-5)
+        b.box("#0c1032", 0,0, w,h)
+        b.box("#24205e", w-4,0, w,h)
+        b.line("#5fe7ff", w,0, w,h)
+        b.line("#a99cff", 1,0, w,0)
+        b.line("#1a1a4c", 3,0, 3,-5)
         if x % 2:
-            b.box("#291951", 1,-3, w-4,0)
+            b.box("#1f1d5a", 1,-3, w-4,0)
         rng = Random(x)
         for j in range(3,h-1,3):
             for i in range(2,w,3):
                 if rng.random() < .68:
-                    b.line(rng.choice([GOLD, "#da508a", "#8571c8", "#8571c8", "#5797cf"]),
+                    b.line(rng.choice([GOLD, "#6fd6ff", "#8b8cff", "#b07cff", "#5797cf"]),
                            i,j, i+1,j)
     p.box(DEEP, 0,116, WIDTH,118)
-    p.line("#a5498d", 0,119, WIDTH,119)
-    p.box("#202354", 0,120, WIDTH,135)
+    p.line("#6f6be0", 0,119, WIDTH,119)
+    p.box("#141a4a", 0,120, WIDTH,135)
     rng = Random(212)
     for i in range(320):
         x, y = rng.randrange(WIDTH), rng.randrange(120,135)
-        p.line(rng.choice(["#332a70", "#502c74", "#1d1b47"]), x,y, x+rng.randrange(2,17),y)
+        p.line(rng.choice(["#2a327a", "#3b2c82", "#151b4a"]), x,y, x+rng.randrange(2,17),y)
     for x in range(3, WIDTH, 13):
-        c = rng.choice([ORANGE,"#f5519a","#47c9ff",GOLD,"#875dde"])
+        c = rng.choice([ORANGE,"#b07cff","#5fe7ff",GOLD,"#5797cf"])
         p.line(c, x,117, x+3,117)
         for y in range(120,133,2):
             d = rng.randrange(-3,4)
@@ -224,7 +226,7 @@ def sky_motion(p, t):
         if (x-SUN[0])**2+(y-SUN[1])**2 < 90**2 or 16 < x < 302 and y > 12:
             continue
         a = sin(TAU*(t*2+i*.41))
-        c = "#8466cc" if a < .35 else ("#e1a8ff" if a < .95 else WHITE)
+        c = "#7f6be8" if a < .35 else ("#b9e8ff" if a < .95 else WHITE)
         if i%6 == 0 and a > .64:
             p.star(c, x,y)
         else:
@@ -236,7 +238,7 @@ def sky_motion(p, t):
         for k in range(40):
             if k > min(40, min(f,1-f)*235):
                 break
-            p.dot(ramp([(0, WHITE),(13, PINK),(40, "#844597")], k), x+k,y-round(k*.29))
+            p.dot(ramp([(0, WHITE),(13, "#5fe7ff"),(40, "#7a55d8")], k), x+k,y-round(k*.29))
         if f < .83:
             p.star(WHITE, x,y)
     for x,y in [(288,41), (41,60), (122,79), (468,67), (494,51)]:
@@ -247,46 +249,46 @@ def sky_motion(p, t):
         x = (i*113+round(3*sin(TAU*(t*4+i/5)))) % WIDTH
         y = 121+(11*i)%12
         if sin(TAU*(3*t+i*.17)) > .30:
-            p.line([PINK,"#8263c5","#62b5e4",ORANGE][i%4], x,y, x+1+i%3,y)
+            p.line(["#c08aff","#7a6bff","#62d8ff",ORANGE][i%4], x,y, x+1+i%3,y)
 
 
 def coast_road(p, t):
     # Multiples of each pattern's pitch travel past the camera in six seconds.
-    p.box("#282153", 0,145, WIDTH,207)
-    for y, c in [(144,"#0d0e26"), (150,"#181438"), (158,"#251c45"), (164,"#1e173f"),
-                 (172,"#151537"), (186,"#101029"), (199,"#0a0b20")]:
+    p.box("#161a44", 0,145, WIDTH,207)
+    for y, c in [(144,"#0a0c24"), (150,"#12143a"), (158,"#1a1c4e"), (164,"#171944"),
+                 (172,"#111338"), (186,"#0d0f2c"), (199,"#070912")]:
         p.box(c, 0,y, WIDTH,207)
-    p.line("#e85c9f", 0,147, WIDTH,147)
-    p.line("#8054b0", 0,149, WIDTH,149)
-    p.line("#493472", 0,163, WIDTH,163)
+    p.line("#5fe7ff", 0,147, WIDTH,147)
+    p.line("#7a6bff", 0,149, WIDTH,149)
+    p.line("#3a3a8a", 0,163, WIDTH,163)
     for y in [132,137,142]:
-        p.box("#18183c", 0,y, WIDTH,y+2)
-        p.line("#b868ad" if y == 132 else "#6a54a3", 0,y, WIDTH,y)
+        p.box("#11143a", 0,y, WIDTH,y+2)
+        p.line("#8a8cff" if y == 132 else "#5a5fd0", 0,y, WIDTH,y)
         if y == 132:
-            p.line("#ffc489", 0,y-1, WIDTH,y-1)
+            p.line("#b9f4ff", 0,y-1, WIDTH,y-1)
     for x in range(-round(576*t)%72-72, WIDTH+72, 72):
-        p.box("#161433", x,131, x+6,145)
-        p.line("#6653a1", x,131, x,144)
-        p.line("#433775", x+5,131, x+5,144)
-        p.box("#f84e71", x,134, x+5,136)
-        p.line("#ffdb80", x,134, x+5,134)
+        p.box("#11143a", x,131, x+6,145)
+        p.line("#5f6fe0", x,131, x,144)
+        p.line("#3a3f96", x+5,131, x+5,144)
+        p.box("#ff456e", x,134, x+5,136)
+        p.line("#ffd0dc", x,134, x+5,134)
         p.line(ORANGE, x+8,132, x+25,132)
-    p.line("#271641", 0,146, WIDTH,146)
+    p.line("#1b1648", 0,146, WIDTH,146)
     # Distant lanes travel less per frame than the near kerb.
     rng = Random(60)
     for j in range(52):
         y = rng.randint(150,207)
         speed = 1 if y < 165 else (2 if y < 184 else 3)
-        c = rng.choice(["#493373", "#392c69", "#171635", "#58307a", "#231c47"])
+        c = rng.choice(["#3a3f96", "#2d3182", "#11143a", "#4a3aa8", "#1a1d52"])
         x = (rng.randrange(640)-round(speed*640*t)) % 640 - 100
         p.line(c, x,y, x+rng.randrange(12,92),y)
     for y, pitch, cycles, length, skew, light, shade in [
-            (152,96,  9,47,5, "#c76bb0", "#713981"),
-            (170,144, 8,74,8, "#ffb6a0", "#904886"),
-            (198,240, 8,139,14,"#6477b8", "#3c3e83")]:
+            (152,96,  9,47,5, "#8f9cff", "#4a4fb8"),
+            (170,144, 8,74,8, "#b9f4ff", "#5a62d0"),
+            (198,240, 8,139,14,"#6f8cff", "#343c94")]:
         for x in range(-round(cycles*pitch*t)%pitch-pitch, WIDTH+pitch, pitch):
             d = 1 if y == 152 else (2 if y == 170 else 4)
             p.poly(shade, x,y, x+length,y, x+length-skew,y+d, x-skew,y+d)
             p.line(light, x,y, x+length,y)
-    p.line("#494990", 0,206, WIDTH,206)
-    p.line("#393665", 0,207, WIDTH,207)
+    p.line("#4a52b0", 0,206, WIDTH,206)
+    p.line("#323a80", 0,207, WIDTH,207)

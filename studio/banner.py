@@ -7,16 +7,16 @@ from PIL import Image
 from bike import bike
 from coupe import coupe
 from harbour import background, coast_road, sky_motion
-from pixels import GOLD, TAU, Pen, title
+from pixels import GOLD, ICE, TAU, Pen, infinity, title
 
-PANEL = "#0b0d1a"
-LINE = "#383c59"
-PETROL = "#0d2934"
-RIM = "#29606e"
-AQUA = "#4ed6c7"
-CORAL = "#ef6677"
-TEXT = "#e5e8fa"
-MUTED = "#b9c1db"
+PANEL = "#080b1a"
+LINE = "#2e3a63"
+PETROL = "#0b1c3a"
+RIM = "#2c66ad"
+AQUA = "#5fe7ff"
+CORAL = "#ff4d73"
+TEXT = "#eef4ff"
+MUTED = "#a9b8de"
 
 # Five-bit rows for the small lettering on the instrument panel.
 FONT = {
@@ -83,12 +83,14 @@ def dashboard(p, t, small):
     if small:
         window = window.resize((w,h), Image.Resampling.NEAREST)
     p.image.paste(window, (x0+2,y0+30))
-    label(frame, "NIGHT RUN", 10 if small else 14,8, AQUA, gap=2)
+    label(frame, "LIMITLESS", 10 if small else 14,8, AQUA, gap=2)
     for x in range(12):
         for y in range(3):
             if (x+y) % 2 == 0:
                 i, j = w-69+x*5, 7+y*5
-                frame.box(AQUA, i,j, i+4,j+4)
+                frame.box(AQUA if (x//2+y) % 2 else GOLD, i,j, i+4,j+4)
+    if not small:
+        infinity(frame, 176, 9, AQUA if .25 < (t*2) % 1 < .75 else ICE, 2)
     # A six-second lap. Each second corresponds to one large tick.
     timer = frame.at(0, h+46)
     start, step = (36,4) if small else (51,8)
@@ -98,7 +100,7 @@ def dashboard(p, t, small):
     for n in range(25):
         tick = 4 if n%4 == 0 else 1
         x = start+n*step
-        timer.line("#649499", x,-tick, x,tick)
+        timer.line("#5f9fd8", x,-tick, x,tick)
     head = start + round(24*step*(t%1))
     timer.box(AQUA, start,-1, head,1)
     timer.poly(AQUA, head,-7, head+7,0, head,7, head-7,0)
@@ -110,7 +112,7 @@ def wordmark(p, t, small):
     label(p, "AI SPECIALIST", margin,y, TEXT, gap=gap)
     label(p, "VIBE CODER", 176 if small else 319,y, AQUA, gap=gap)
     beat = round(.5+.5*sin(TAU*t*4), 6)
-    p.oval("#382038", led,y+7,(6 if small else 9)+round(3*beat))
+    p.oval("#2a1b4d", led,y+7,(6 if small else 9)+round(3*beat))
     p.oval(CORAL, led,y+7,(3 if small else 4)+round(beat))
     top, bottom = (41,137) if small else (63,202)
     p.line(LINE, margin,top, led+8,top)
@@ -123,7 +125,7 @@ def wordmark(p, t, small):
     p.image.paste(logo, (9,51) if small else (31,83))
 
     # A single moving line: the letters stay still for most of each beat.
-    captions = ["BIKES · CARS · ANIME", "PYTHON · JAVA · C++", "C · HTML · SQL"]
+    captions = ["BIKES · CARS · GOJO", "PYTHON · JAVA · C++", "C · HTML · SQL"]
     row = Image.new("RGB", (229,24) if small else (353,30), PANEL)
     index = int(3*t) % len(captions)
     phase = (3*t)%1
@@ -144,7 +146,7 @@ def wordmark(p, t, small):
         c = AQUA if i < 4 else (GOLD if i < 6 else CORAL)
         for j in range(5):
             y = 168-j*4 if small else 244-j*5
-            p.box(c if j <= h else "#21243b", x,y, x+2*scale-1,y+scale)
+            p.box(c if j <= h else "#1b2450", x,y, x+2*scale-1,y+scale)
 
 
 def banner(t, small=False):

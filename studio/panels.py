@@ -29,6 +29,14 @@ WORK = [
      "constant in a virtual photoelectric lab.", sprites.quantum, 48, 3.2),
 ]
 
+# Gojo's Limitless techniques. Each tile carries its own plate tint and sprite.
+TECHNIQUES = [
+    ("INFINITY", "SIX EYES", sprites.infinity, 2.8, "#08152e", "#2f7fc8", "#8fe9ff"),
+    ("LAPSE BLUE", "ATTRACT", sprites.blue, 2.4, "#081233", "#2f5fe0", "#8fb4ff"),
+    ("REVERSAL RED", "REPEL", sprites.red, 2.4, "#170b22", "#c2386a", "#ff8fa8"),
+    ("HOLLOW PURPLE", "IMAGINARY", sprites.purple, 3.2, "#110b2c", "#7b46d8", "#d6b8ff"),
+]
+
 
 def paths(pixels, side):
     """Pack adjacent pixels of one colour into horizontal runs."""
@@ -111,10 +119,10 @@ def write_svg(path, width, height, name, description, body, moving):
     path.write_text(data, encoding="utf-8", newline="\n")
 
 
-def plate(w, h, accent=False):
+def plate(w, h, accent=False, fill=None, stroke=None):
     """Notch the corners by two pixels on each side."""
-    fill = PETROL if accent else PANEL
-    stroke = RIM if accent else LINE
+    fill = fill or (PETROL if accent else PANEL)
+    stroke = stroke or (RIM if accent else LINE)
     return f'''<path d="M5 1H{w-5}v2h2v2h2V{h-5}h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2Z"
    stroke="{stroke}" stroke-width="1.5" fill="{fill}"/>'''
 
@@ -131,7 +139,7 @@ def toolkit(path, moving, compact=False):
             x, y = i*116, 0
             w, h = 168 if accent else 106, 146
         ink = AQUA if accent else TEXT
-        number = "#82bcc1" if accent else "#919ab8"
+        number = "#8fd8ff" if accent else "#8f9dc8"
         size = 82 if accent else 70
         font = 18 if compact else 16
         tiles.append(f'''<g transform="translate({x} {y})">
@@ -141,6 +149,30 @@ def toolkit(path, moving, compact=False):
 <text class="mono" x="12" y="{h-15}" font-weight="bold" font-size="{font}" fill="{ink}">{name}</text>
 </g>''')
     write_svg(path, width, height, "Toolkit", "Python, Java, C, C++, HTML, SQL and AI.",
+              "\n".join(tiles), moving)
+
+
+def limitless(path, moving, compact=False):
+    width, height = (536, 284) if compact else (864, 146)
+    tiles = []
+    for i, (name, tag, draw, duration, fill, stroke, ink) in enumerate(TECHNIQUES):
+        if compact:
+            x, y = 272*(i%2), 146*(i//2)
+            w, h = 264, 138
+            size, font = 82, 14
+        else:
+            x, y = 216*i, 0
+            w, h = 216, 146
+            size, font = 94, 16
+        tiles.append(f'''<g transform="translate({x} {y})">
+{plate(w,h,fill=fill,stroke=stroke)}
+<text class="mono" x="12" y="21" font-size="11" fill="{ink}">{tag}</text>
+<text class="mono" x="{w-11}" y="21" font-size="13" text-anchor="end" fill="{ink}">{i+1:02}</text>
+{sprite(draw,(w-size)//2,(h-size)//2-4,size,32,duration,moving)}
+<text class="mono" x="12" y="{h-14}" font-weight="bold" font-size="{font}" fill="{ink}">{name}</text>
+</g>''')
+    write_svg(path, width, height, "Limitless",
+              "Infinity with the Six Eyes, Lapse Blue, Reversal Red and Hollow Purple.",
               "\n".join(tiles), moving)
 
 
@@ -165,8 +197,10 @@ def panels(directory):
         out.mkdir(exist_ok=True, parents=True)
         toolkit(out/"toolkit.svg", moving)
         toolkit(out/"toolkit-compact.svg", moving, compact=True)
+        limitless(out/"limitless.svg", moving)
+        limitless(out/"limitless-compact.svg", moving, compact=True)
         for slug, *details in WORK:
             card(out/f"{slug}.svg", *details, moving)
-        write_svg(out/"helmet.svg", 48,48, "Under the helmet", "Source of this profile’s animations.",
+        write_svg(out/"helmet.svg", 48,48, "Under the blindfold", "Source of this profile’s animations.",
                   sprite(sprites.signature,0,0,48,48,2.8,moving), moving)
-    print("Animated and still SVGs: two toolkit layouts, three illustrated links and a helmet")
+    print("Animated and still SVGs: two toolkit layouts, two Limitless layouts, three illustrated links and a blindfold signature")
