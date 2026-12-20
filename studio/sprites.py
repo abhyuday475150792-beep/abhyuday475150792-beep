@@ -7,7 +7,7 @@ from PIL import Image
 from banner import AQUA, CORAL, PANEL
 from bike import helmet
 from pixels import (DEEP, GOLD, ICE, INK, MINT, ORANGE, PINK, RED, TAU,
-                    WHITE, Pen, infinity as infinity_glyph, mix)
+                    WHITE, Pen, mix)
 
 WARM_ROOF = "#7d63e0"
 
@@ -322,53 +322,23 @@ def quantum(p, t):
 
 
 def infinity(p, t):
-    # Gojo's Six Eyes behind a dark blindfold, inside a turning Infinity ring.
-    p.box("#070a18", 0,0, 31,31)
-    p.arc("#1b3f8a", 16,17, 15, 0, 360)
-    start = (t*360) % 360
-    p.arc(AQUA, 16,17, 15, start, start+54)
-    p.arc("#2f6fe0", 16,17, 14, (start+180) % 360, (start+234) % 360)
-    for k in range(3):
-        a = TAU*(t + k/3)
-        x, y = round(16+14*cos(a)), round(17+14*sin(a))
-        p.box(ICE if k == 0 else AQUA, x-1,y-1, x,y)
-    # High-collar uniform and neck.
-    p.poly("#0d1230", 4,31, 7,24, 12,22, 20,22, 25,24, 28,31)
-    p.poly("#1b2a6a", 8,25, 24,25, 23,31, 9,31)
-    p.line(AQUA, 10,25, 13,29)
-    p.line("#3f7cff", 22,25, 19,29)
-    p.poly("#f4e3e0", 12,19, 20,19, 20,24, 12,24)
-    p.line("#c9a4b8", 13,22, 19,22)
-    # Face.
-    p.poly("#f4e3e0", 9,10, 23,10, 24,15, 23,19, 20,22, 12,22, 9,19, 8,15)
-    p.poly("#d9b9c8", 19,11, 23,11, 24,15, 23,19, 20,21, 19,16)
-    p.line("#c9a4b8", 11,20, 15,21)
-    # Blindfold with a leaking Six Eyes glow.
-    p.poly(INK, 7,12, 25,12, 25,16, 7,16)
-    p.line("#2a3478", 8,13, 24,13)
-    glow = WHITE if .2 < (t*2) % 1 < .5 else AQUA
-    p.line(glow, 11,15, 15,15)
-    p.line(glow, 18,15, 22,15)
-    p.dot(WHITE, 13,15)
-    p.dot(WHITE, 20,15)
-    p.line("#2f8dff", 12,16, 15,16)
-    p.line("#2f8dff", 18,16, 21,16)
-    # White hair: crown spikes and a fringe over the blindfold.
-    p.poly("#8597d8", 5,11, 4,7, 7,8, 8,2, 11,5, 14,0, 16,4, 19,0, 21,5, 25,2, 25,7, 28,6, 26,11, 24,13, 21,11, 19,13, 16,11, 13,13, 11,11, 8,13)
-    p.poly(WHITE, 6,10, 5,7, 8,8, 9,3, 12,6, 14,1, 16,5, 19,1, 21,6, 25,3, 24,8, 27,7, 25,11, 23,12, 21,10, 19,12, 16,10, 13,12, 11,10, 8,12)
-    p.line("#b9c9f4", 9,8, 11,10)
-    p.line("#b9c9f4", 14,5, 15,8)
-    p.line("#b9c9f4", 19,5, 18,9)
-    p.line("#b9c9f4", 23,7, 22,10)
-    p.line("#ffffff", 14,2, 15,5)
-    p.line(ICE, 11,5, 12,7)
-    p.dot("#ffffff", 20,6)
-    infinity_glyph(p, 14, 27, AQUA, 1)
+    # Six pinpoints frame the same mark stencilled on the dashboard.
+    p.oval("#0b2352", 16,16, 14,12)
+    p.oval("#081638", 16,16, 12,10)
+    loop = (4,16, 4,13, 7,10, 10,10, 21,21, 24,21, 27,18, 27,13,
+            24,10, 21,10, 10,21, 7,21, 4,18, 4,16)
+    p.at(0,1).line("#3153b4", *loop, w=3)
+    p.line(AQUA, *loop, w=2)
+    p.line(ICE, 7,10, 10,10, 21,21)
+    for k in range(6):
+        a = TAU*(t/6 + k/6)
+        x, y = round(15.5+14*cos(a)), round(15.5+13*sin(a))
+        p.star(ICE, x,y)
+        p.dot(WHITE, x,y)
 
 
 def blue(p, t):
     # Lapse: Blue pulls pixels into a pulsing Limitless orb.
-    p.box("#060a1c", 0,0, 31,31)
     p.oval("#081638", 16,16, 15,15)
     p.oval("#0b2352", 16,16, 11,11)
     start = (t*360) % 360
@@ -394,7 +364,6 @@ def blue(p, t):
 
 def red(p, t):
     # Reversal: Red throws pixels away from a crimson orb.
-    p.box("#0b0718", 0,0, 31,31)
     p.oval("#2a0c2a", 16,16, 15,15)
     p.oval("#45102e", 16,16, 11,11)
     start = (t*360) % 360
@@ -426,7 +395,7 @@ def red(p, t):
 
 def purple(p, t):
     # Hollow Purple: Lapse Blue and Reversal Red collide and collapse into violet.
-    p.box("#08071a", 0,0, 31,31)
+    t = (t + .5) % 1  # Open on the combined violet orb, including the still.
     for x, y, c in [(4,5,"#3a2a8a"), (27,7,"#5a2a7a"), (6,25,"#1f2a6e"),
                     (25,26,"#4a2a8a"), (15,3,"#2a3478")]:
         p.dot(c, x,y)

@@ -1,7 +1,7 @@
-"""The bay at sunset: a mountain, a broadcast tower and the coast road."""
+"""A mountain, a broadcast tower and the coast road under a ringed moon."""
 
 from functools import cache
-from math import sin, sqrt
+from math import cos, sin, sqrt
 from random import Random
 
 from PIL import Image
@@ -29,6 +29,37 @@ def evening(p):
                 light = ramp(disk, y // 4 * 4)
                 p.line(mix(colour, light if radius <= 52 else "#7f6bff", strength),
                        sx-half,y, sx+half,y)
+
+
+def galaxy(p):
+    # Two dusty spiral arms, tilted towards the mountain in both crops.
+    rng = Random(72)
+    for sign in (-1, 1):
+        for i in range(560):
+            r = 42 * rng.random() ** 1.4
+            a = r * .112 + rng.uniform(-.35, .35)
+            dx = sign * r * cos(a) + rng.gauss(0, 2)
+            dy = sign * r * sin(a) + rng.gauss(0, 3)
+            colour = rng.choice(["#493b9f", "#785ece", "#42379a", "#31307c"])
+            if r < 12:
+                colour = rng.choice(["#9e8fff", "#7776e7", "#c4caff"])
+            p.dot(colour, 217+round(dx), 26+round(.36*dy-.33*dx))
+    p.oval("#b4d5ff", 217,26, 4,1)
+    p.star(WHITE, 217,26, 2)
+
+    # Hide the rear half of the rings behind the moon.
+    sx, sy = SUN
+    for radius, colour in [(80, "#9184ed"), (75, "#b8baff"), (73, "#e2f7ff")]:
+        for i in range(600):
+            a = TAU*i/600
+            dx = round(radius*cos(a))
+            dy = round(-.25*radius*sin(a) - .62*dx)
+            inside = dx*dx + dy*dy < 49**2
+            if inside and i >= 300:
+                continue
+            if inside:
+                p.dot("#7388dc", sx+dx, sy+dy+1)
+            p.dot(colour, sx+dx, sy+dy)
 
 
 def cloud(p, x, y, forms, colours, seed):
@@ -174,6 +205,7 @@ def background():
     scene = Image.new("RGB", (WIDTH, HEIGHT), INK)
     p = Pen(scene)
     evening(p)
+    galaxy(p)
     clouds(p)
     mountain(p)
     skyline(p, WIDTH, 115, 1, 132,
@@ -221,9 +253,9 @@ def background():
 
 def sky_motion(p, t):
     rng = Random(37)
-    for i in range(63):
-        x, y = rng.randrange(WIDTH), rng.randrange(45)
-        if (x-SUN[0])**2+(y-SUN[1])**2 < 90**2 or 16 < x < 302 and y > 12:
+    for i in range(112):
+        x, y = rng.randrange(WIDTH), rng.randrange(53)
+        if (x-SUN[0])**2+(y-SUN[1])**2 < 58**2:
             continue
         a = sin(TAU*(t*2+i*.41))
         c = "#7f6be8" if a < .35 else ("#b9e8ff" if a < .95 else WHITE)

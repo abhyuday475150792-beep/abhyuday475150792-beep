@@ -29,12 +29,12 @@ WORK = [
      "constant in a virtual photoelectric lab.", sprites.quantum, 48, 3.2),
 ]
 
-# Gojo's Limitless techniques. Each tile carries its own plate tint and sprite.
+# Small dashboard indicators share a single background.
 TECHNIQUES = [
-    ("INFINITY", "SIX EYES", sprites.infinity, 2.8, "#08152e", "#2f7fc8", "#8fe9ff"),
-    ("LAPSE BLUE", "ATTRACT", sprites.blue, 2.4, "#081233", "#2f5fe0", "#8fb4ff"),
-    ("REVERSAL RED", "REPEL", sprites.red, 2.4, "#170b22", "#c2386a", "#ff8fa8"),
-    ("HOLLOW PURPLE", "IMAGINARY", sprites.purple, 3.2, "#110b2c", "#7b46d8", "#d6b8ff"),
+    ("INFINITY", sprites.infinity, 4.2, "#8fe9ff"),
+    ("LAPSE BLUE", sprites.blue, 3.6, "#8fb4ff"),
+    ("REVERSAL RED", sprites.red, 3.6, "#ff8fa8"),
+    ("HOLLOW PURPLE", sprites.purple, 4.8, "#d6b8ff"),
 ]
 
 
@@ -153,23 +153,16 @@ def toolkit(path, moving, compact=False):
 
 
 def limitless(path, moving, compact=False):
-    width, height = (536, 284) if compact else (864, 146)
-    tiles = []
-    for i, (name, tag, draw, duration, fill, stroke, ink) in enumerate(TECHNIQUES):
-        if compact:
-            x, y = 272*(i%2), 146*(i//2)
-            w, h = 264, 138
-            size, font = 82, 14
-        else:
-            x, y = 216*i, 0
-            w, h = 216, 146
-            size, font = 94, 16
+    width, height = (536, 144) if compact else (864, 72)
+    columns = 2 if compact else 4
+    step = width // columns
+    font = 19 if compact else 16
+    tiles = [plate(width, height)]
+    for i, (name, draw, duration, ink) in enumerate(TECHNIQUES):
+        x, y = (i % columns)*step, (i // columns)*72
         tiles.append(f'''<g transform="translate({x} {y})">
-{plate(w,h,fill=fill,stroke=stroke)}
-<text class="mono" x="12" y="21" font-size="11" fill="{ink}">{tag}</text>
-<text class="mono" x="{w-11}" y="21" font-size="13" text-anchor="end" fill="{ink}">{i+1:02}</text>
-{sprite(draw,(w-size)//2,(h-size)//2-4,size,32,duration,moving)}
-<text class="mono" x="12" y="{h-14}" font-weight="bold" font-size="{font}" fill="{ink}">{name}</text>
+{sprite(draw,10,12,48,32,duration,moving)}
+<text class="mono" x="68" y="42" font-weight="bold" font-size="{font}" fill="{ink}">{name}</text>
 </g>''')
     write_svg(path, width, height, "Limitless",
               "Infinity with the Six Eyes, Lapse Blue, Reversal Red and Hollow Purple.",
@@ -201,6 +194,6 @@ def panels(directory):
         limitless(out/"limitless-compact.svg", moving, compact=True)
         for slug, *details in WORK:
             card(out/f"{slug}.svg", *details, moving)
-        write_svg(out/"helmet.svg", 48,48, "Under the blindfold", "Source of this profile’s animations.",
+        write_svg(out/"helmet.svg", 48,48, "Racing helmet", "Source of this profile’s animations.",
                   sprite(sprites.signature,0,0,48,48,2.8,moving), moving)
-    print("Animated and still SVGs: two toolkit layouts, two Limitless layouts, three illustrated links and a blindfold signature")
+    print("Animated and still SVGs: two toolkit layouts, two Limitless layouts, three illustrated links and a helmet")

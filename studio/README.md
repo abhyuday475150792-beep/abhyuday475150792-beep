@@ -4,13 +4,13 @@ A small Python pixel-art studio. It draws the split racing banner, the numbered 
 
 ## Theme
 
-The palette follows Gojo Satoru from Jujutsu Kaisen: uniform black-navy, white hair, Six Eyes cyan, Limitless blue, Hollow Purple and Reversal Red. The banner moon, twilight bay, both vehicles, toolkit tiles, work cards and footer blindfold all use it.
+The race takes place on a coastal road after dark. A spiral galaxy hangs above the mountain and a ringed moon lights the bay. The cyan visor, dashboard infinity mark and four coloured indicators nod to Gojo’s Limitless techniques.
 
 ## Limitless techniques
 
 The [Limitless strip](panels.py) adds four looping Gojo techniques drawn in [sprites.py](sprites.py):
 
-- **Infinity** — a white-haired, blindfolded Six Eyes portrait inside a turning Infinity ring, with the sigil on the collar.
+- **Infinity** — six points of light circle the dashboard’s infinity mark.
 - **Lapse Blue** — a pulsing Limitless orb pulling pixels inward.
 - **Reversal Red** — a crimson orb throwing pixels outward.
 - **Hollow Purple** — Lapse Blue and Reversal Red collide and collapse into an expanding violet orb.
@@ -25,9 +25,9 @@ Each [project card](panels.py) carries its own looping sprite from [sprites.py](
 
 ## How it works
 
-- The [title screen](banner.py) fits a coupe and a sportbike into the race window. Its marker travels from left to right in exactly one loop; [harbour.py](harbour.py), [coupe.py](coupe.py) and [bike.py](bike.py) draw the Gojo-inspired sky, coast road and vehicles. The dashboard reads LIMITLESS and carries a small infinity sigil.
-- The [letters](pixels.py) start as polygons on a 32-pixel grid. Shifting each row gives them that forward slant; the inks are white hair silver, Six Eyes cyan and Reversal Red.
-- The [toolkit, Limitless strip and project cards](panels.py) use [pixel sprites](sprites.py). Each SVG draws the stationary pixels once and steps through a strip of changing pixels. The footer blindfold signature reuses the white, indigo and Six Eyes cyan helmet. All of the drawings live in this repository.
+- The [banner](banner.py) places the [coupe](coupe.py) and [sportbike](bike.py) beside the wordmark on desktop. On phones the full [bay](harbour.py) fits below it. The timer crosses the dashboard once every six seconds.
+- The [letters](pixels.py) start as polygons on a 32-pixel grid. Shifting each row gives them their forward slant.
+- The [toolkit, Limitless strip and project cards](panels.py) use [pixel sprites](sprites.py). Each SVG draws the stationary pixels once and steps through a strip of changing pixels. The footer reuses the rider’s helmet.
 - The SVG strips stop under `prefers-reduced-motion: reduce`, and the profile serves separate still SVGs for those readers.
 
 ## Render locally

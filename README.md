@@ -3,7 +3,7 @@
     <source media="(max-width: 740px) and (prefers-reduced-motion: reduce)" srcset="./art/profile/banner-compact.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/banner.png">
     <source media="(max-width: 740px)" srcset="./art/profile/banner-compact.gif">
-    <img src="./art/profile/banner.gif" width="864" alt="dabi-void — AI specialist and vibe coder. Bikes, cars and anime. A blue sportbike and a pearl-white coupe race along a Gojo-inspired purple bay under a Six Eyes moon.">
+    <img src="./art/profile/banner.gif" width="864" alt="dabi-void — AI specialist and vibe coder. Bikes, cars and anime. A blue sportbike and a white coupe race along the bay under a spiral galaxy and a ringed moon.">
   </picture>
 </p>
 
@@ -12,7 +12,7 @@
     <source media="(max-width: 740px) and (prefers-reduced-motion: reduce)" srcset="./art/profile/still/limitless-compact.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="./art/profile/still/limitless.svg">
     <source media="(max-width: 740px)" srcset="./art/profile/limitless-compact.svg">
-    <img src="./art/profile/limitless.svg" width="864" alt="Gojo-inspired Limitless techniques: Infinity and the Six Eyes, Lapse Blue, Reversal Red and Hollow Purple.">
+    <img src="./art/profile/limitless.svg" width="864" alt="Limitless: Infinity, Lapse Blue, Reversal Red and Hollow Purple.">
   </picture>
 </p>
 
